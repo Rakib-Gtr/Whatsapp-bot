@@ -1,5 +1,6 @@
 from flask import Flask, request
 import requests
+import os
 from openai import OpenAI
 
 app = Flask(__name__)
@@ -9,7 +10,6 @@ VERIFY_TOKEN = "splitbot123"
 PHONE_NUMBER_ID = "1096309423572245"
 TOKEN = "EAAxY7jcIio4BRcHAeOxQFARS9wt0kzPM4DiKvMP9MuKHks5jpks9ZBY67ZAoMZA8RgJU37jmwLtjEjj5ZC7Xigr18XRf3ZBlWFHNMU5mLSXlnq34VGfVXZA2SlZA7UHFIeBI0CIVPxydnGM4WDYmjqSu0eEFsWJgFMioMAjVpseuSzRJlwXS6jYvPmzQ8I24e2E4VpNhh1ZCvQ5YEDC5NnIaoEsYVRQehUlNczyZCK9BbZCq8LZB4WSMf4j2JuDMsXkeiYyI9v7kR5bAfZBRXe3ZASZB0O"
 
-# 🔑 OpenAI setup (PUT YOUR OPENAI KEY HERE)
 client = OpenAI(api_key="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")
 
 
@@ -60,9 +60,7 @@ def webhook():
         user_text = message["text"]["body"]
         sender = message["from"]
 
-        # 🤖 AI RESPONSE
         ai_reply = get_ai_reply(user_text)
-
         send_message(sender, ai_reply)
 
     except:
@@ -75,8 +73,6 @@ def webhook():
 def home():
     return "AI WhatsApp Bot Running"
 
-
-import os
 
 if __name__ == "__main__":
     port = int(os.environ.get("PORT", 5000))
